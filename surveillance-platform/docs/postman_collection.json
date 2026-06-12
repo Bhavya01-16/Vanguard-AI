@@ -1,0 +1,268 @@
+{
+	"info": {
+		"_postman_id": "a9e6b4e7-8b01-447a-8f0c-b26a12a0f8e3",
+		"name": "Vanguard Surveillance Platform",
+		"description": "Postman collection for testing the Vanguard AI Surveillance & ReID REST APIs.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/health",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"health"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Demo Simulation",
+			"item": [
+				{
+					"name": "Seed Demo Environment",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{baseUrl}}/demo/seed",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"demo",
+								"seed"
+							]
+						},
+						"description": "Seeds the database with 3 demo cameras, demo video registrations, and tracks/movement history for persons P1001 and P1002."
+					},
+					"response": []
+				},
+				{
+					"name": "Trigger Simulated Ingest",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "camera_id",
+									"value": "CAM-DEMO-01",
+									"type": "text"
+								},
+								{
+									"key": "demo_type",
+									"value": "P1001",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/demo/simulate-upload",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"demo",
+								"simulate-upload"
+							]
+						},
+						"description": "Triggers a simulated celery process for a specific camera and person scenario."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Cameras",
+			"item": [
+				{
+					"name": "Get Cameras",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/cameras/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"cameras",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Camera",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"camera_id\": \"CAM-TEST-99\",\n  \"camera_name\": \"Main Reception Hall\",\n  \"latitude\": 40.7306,\n  \"longitude\": -73.9352,\n  \"location\": \"Building A, Floor 1\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/cameras/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"cameras",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Videos",
+			"item": [
+				{
+					"name": "Get Videos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/videos/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"videos",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Real Video File",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "camera_id",
+									"value": "CAM-DEMO-01",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"description": "Select video MP4 file to upload",
+									"type": "file"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/videos/upload",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"videos",
+								"upload"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Search & ReID",
+			"item": [
+				{
+					"name": "Search Person Locations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/search/person/P1001",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"search",
+								"person",
+								"P1001"
+							]
+						},
+						"description": "Retrieves the chronological list of cameras where a person was spotted."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Movement Path Map Data",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/search/movement-map/P1001",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"search",
+								"movement-map",
+								"P1001"
+							]
+						},
+						"description": "Retrieves coordinates history for drawing paths on maps."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}

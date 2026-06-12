@@ -1,0 +1,31 @@
+# Model weights
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache and build files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node/Frontend files
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
